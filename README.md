@@ -5,19 +5,29 @@ Dự án này cho người trong nội bộ hoặc người quản trị dùng �
 
 ## Cài đặt
 ### Đưa code về
-
-git clone Link git
+```
+cd Desktop
+git clone https://github.com/Trkien1610/askdocs.git
 cd askdocs
 code .
+```
 
 ### tạo .venv
+```
 python -m venv .venv  
+```
 
 ### bật .venv(trong powershell)
+```
 .venv\Scripts\activate.ps1
+```
 
 ### Cài đặt thư viện
+```
 pip install -r requirements.txt
+```
 
 ### Tạo file mới .env copy từ .env.example
+```
 copy .env.example .env
+```
