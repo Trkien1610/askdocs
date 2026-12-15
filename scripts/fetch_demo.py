@@ -5,6 +5,7 @@ def main():
     load_dotenv()
     base_url= os.getenv("DEMO_API_URL")
     if not base_url:
+        print("Đường dẫn không tồn tại")
         return 
     url= f"{base_url}/posts/1"
     try :
