@@ -10,7 +10,7 @@ def main():
     url= f"{base_url}/posts/1"
     try :
         response = requests.get(url, timeout=5)
-        response.raise_for_status()
+        response.raise_for_status()     
         data = response.json()
         print(data['title'])
         print(data['body'])    
