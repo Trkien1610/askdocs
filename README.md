@@ -31,3 +31,8 @@ pip install -r requirements.txt
 ```
 copy .env.example .env
 ```
+
+### Chạy thử file fetch_demo.py
+```
+python scripts/fetch_demo.py
+```
