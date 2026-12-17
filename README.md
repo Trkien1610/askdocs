@@ -46,3 +46,7 @@ suscipit recusandae consequuntur expedita et cum
 reprehenderit molestiae ut ut quas totam
 nostrum rerum est autem sunt rem eveniet architecto
 ```
+### Chạy thử server
+```
+fastapi dev app/main.py  
+```
