@@ -35,15 +35,14 @@ copy .env.example .env
 ### Chạy thử file fetch_demo.py
 ```
 python scripts/fetch_demo.py
+```
 
 Kết quả mong đợi 
 
-'''
+```
 sunt aut facere repellat provident occaecati excepturi optio reprehenderit
 quia et suscipit
 suscipit recusandae consequuntur expedita et cum
 reprehenderit molestiae ut ut quas totam
 nostrum rerum est autem sunt rem eveniet architecto
-'''
-
 ```
