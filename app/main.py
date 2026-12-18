@@ -55,4 +55,18 @@ def delete_document(document_id: int)->None:
     if doc is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
     del documents[document_id]
-    
+
+class DocumentUpdate(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    content: str | None = Field(default=None, min_length=1)
+    category: str | None = None
+
+@app.patch("/documents/{document_id}")
+def update_document(document_id: int, data: DocumentUpdate) -> DocumentOut:
+    doc = documents.get(document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
+    changes = data.model_dump(exclude_unset=True)
+    updated = doc.model_copy(update=changes)
+    documents[document_id] = updated
+    return updated
