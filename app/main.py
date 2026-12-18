@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query   
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="AskDocs")
@@ -37,3 +37,22 @@ def get_document(document_id: int) -> DocumentOut:
     if doc is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
     return doc
+
+@app.get("/documents")
+def list_documents(
+    category: str | None = None,
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> list[DocumentOut]:
+    result = list(documents.values())
+    if category is not None:
+        result = [doc for doc in result if doc.category == category]
+    return result[offset : offset + limit]
+
+@app.delete("/documents/{document_id}", status_code=204)
+def delete_document(document_id: int)->None:
+    doc= documents.get(document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu")
+    del documents[document_id]
+    
