@@ -25,7 +25,7 @@ def list_documents(category: str | None, limit: int, offset: int) -> list[Docume
 
 
 def update_document(document_id: int, data: DocumentUpdate) -> DocumentOut:
-    # TODO: lấy tài liệu bằng get_document (nó tự raise DocumentNotFound nếu không có),
+   
     # tạo bản sửa bằng model_copy và exclude_unset=True, lưu bằng repository.save, trả về bản sửa
     doc = get_document(document_id)  # không có thì tự raise DocumentNotFound
     updated = doc.model_copy(update=data.model_dump(exclude_unset=True))
@@ -34,6 +34,5 @@ def update_document(document_id: int, data: DocumentUpdate) -> DocumentOut:
 
 
 def delete_document(document_id: int) -> None:
-    # TODO: kiểm tra tồn tại bằng get_document, rồi xóa bằng repository.remove
     get_document(document_id)  # chỉ để kiểm tra tồn tại
     repository.remove(document_id)
