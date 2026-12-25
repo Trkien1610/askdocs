@@ -50,3 +50,7 @@ nostrum rerum est autem sunt rem eveniet architecto
 ```
 fastapi dev app/main.py  
 ```
+### Nạp dữ liệu mẫu ( cần chạy server trước )
+```
+python scripts/seed.py
+```
